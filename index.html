@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Boys — Socials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f4f0;
+      --fg: #111;
+      --accent: #6c5ce7;
+      --muted: #aaa;
+      --card: #fff;
+      --border: #e4e3df;
+      --twitch: #9147ff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      padding: 60px 24px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 64px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    header p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .socials {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--fg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .social-link:hover {
+      background: var(--twitch);
+      border-color: var(--twitch);
+      color: #fff;
+    }
+
+    .social-link:hover .icon-twitch { fill: #fff; }
+
+    .icon-twitch {
+      width: 16px;
+      height: 16px;
+      fill: var(--twitch);
+      flex-shrink: 0;
+      transition: fill 0.15s;
+    }
+
+    .no-socials {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+      padding: 10px 0;
+    }
+
+    /* stagger delays */
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.10s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.20s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 72px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>The Boys</h1>
+  <p>Onze socials op één plek</p>
+</header>
+
+<div class="grid">
+
+  <!-- Collin -->
+  <div class="card">
+    <div class="card-top">
+      <div class="avatar">🎮</div>
+      <div>
+        <div class="name">Collin</div>
+        <div class="status">Actief op Twitch</div>
+      </div>
+    </div>
+    <div class="socials">
+      <a class="social-link" href="https://www.twitch.tv/collin_046" target="_blank" rel="noopener">
+        <svg class="icon-twitch" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+        collin_046
+      </a>
+    </div>
+  </div>
+
+  <!-- Yasin -->
+  <div class="card">
+    <div class="card-top">
+      <div class="avatar">🥪</div>
+      <div>
+        <div class="name">Yasin</div>
+        <div class="status">Actief op Twitch</div>
+      </div>
+    </div>
+    <div class="socials">
+      <a class="social-link" href="https://www.twitch.tv/super231sandwich" target="_blank" rel="noopener">
+        <svg class="icon-twitch" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+        super231sandwich
+      </a>
+    </div>
+  </div>
+
+  <!-- Tygo -->
+  <div class="card">
+    <div class="card-top">
+      <div class="avatar">⚽</div>
+      <div>
+        <div class="name">Tygo</div>
+        <div class="status">Actief op Twitch</div>
+      </div>
+    </div>
+    <div class="socials">
+      <a class="social-link" href="https://www.twitch.tv/barcatygo046" target="_blank" rel="noopener">
+        <svg class="icon-twitch" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+        barcatygo046
+      </a>
+    </div>
+  </div>
+
+  <!-- Merwin -->
+  <div class="card">
+    <div class="card-top">
+      <div class="avatar">😊</div>
+      <div>
+        <div class="name">Merwin</div>
+        <div class="status">Nog geen socials</div>
+      </div>
+    </div>
+    <div class="socials">
+      <p class="no-socials">Komt binnenkort…</p>
+    </div>
+  </div>
+
+  <!-- Yasser -->
+  <div class="card">
+    <div class="card-top">
+      <div class="avatar">😤</div>
+      <div>
+        <div class="name">Yasser</div>
+        <div class="status">Nog geen socials</div>
+      </div>
+    </div>
+    <div class="socials">
+      <p class="no-socials">Komt binnenkort…</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2025 The Boys</footer>
+
+</body>
+</html>
